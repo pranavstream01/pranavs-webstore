@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8bdbf6"><link rel="preload" as="image" href="./art/sun-poster.webp" fetchpriority="high"><title>Pranav's WebStore</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css"></head><body><div id="backdrop" aria-hidden="true">
+<video id="sunFilm" poster="./art/sun-poster.webp" autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+</div>
+<div class="site-shell">
+<header><a class="brand" href="./" aria-label="Pranav's WebStore home"><svg viewBox="0 0 44 40" width="39" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path fill="#f6ab36" d="M3 30V9Q3 5 7 5H16L21 10H35Q39 10 39 14V30Z"/><path fill="#ffda72" d="M3 31L6 16Q6 14 10 14H39Q42 14 41 18L38 32Q38 35 34 35H7Q3 35 3 31Z"/><path fill="currentColor" stroke="none" d="M23 17Q23 23 30 24Q23 25 22 32Q22 25 15 24Q22 23 23 17"/></svg>WebStore</a>
+<nav class="nav-actions" id="nav"><a class="navbtn" id="signin" href="https://pranav-drive-shelf.smootharch2048.chatgpt.site/owner" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>Owner sign in</a></nav></header>
+<main id="publicView">
+<section id="welcome">
+<h1 aria-label="Pranav's WebStore"><span aria-hidden="true">Pranav's</span> <em aria-hidden="true">WebStore</em></h1>
+<form id="searchForm" class="search">
+<svg class="cat" viewBox="0 0 170 86" aria-hidden="true" fill="#252534" stroke="#171926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<g fill="none"><path stroke-width="13" d="M103 68C135 77 154 62 149 42S125 24 139 9"><animate attributeName="d" dur="4s" repeatCount="indefinite" values="M103 68C135 77 154 62 149 42S125 24 139 9;M103 68C140 79 151 56 148 44S157 13 163 25;M103 68C135 77 154 62 149 42S125 24 139 9" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/></path></g>
+<path d="M36 72Q38 54 58 42C86 23 121 39 124 63Q125 74 113 74Z"/>
+<path fill="#393a4a" stroke="none" d="M73 38Q104 29 118 53Q100 37 73 38"/>
+<path fill="#e4724e" d="M38 62L62 40L70 46L52 72H42Z"/>
+<circle fill="#ffd478" cx="61" cy="66" r="5"/>
+<path d="M16 44L14 19Q14 16 17 18L34 29Q43 27 50 30L67 20Q70 18 69 23L66 45C76 68 53 74 38 73S4 67 16 44Z"/>
+<path fill="#cb8582" stroke="none" d="M19 25L28 32L20 37ZM55 33L65 26L62 38Z"/>
+<g class="eyes" fill="#ffe699" stroke="none"><ellipse cx="29" cy="50" rx="6.5" ry="7"/><ellipse cx="52" cy="50" rx="6.5" ry="7"/><g fill="#151a25"><ellipse cx="28" cy="50" rx="3.4" ry="6"/><ellipse cx="51" cy="50" rx="3.4" ry="6"/></g></g>
+<path d="M38 56H43L40.5 59Z" fill="#ffc3a4" stroke="none"/><path fill="none" stroke-width="1.4" d="M20 57L3 54M20 60L4 62M61 57L76 54M60 60L74 63"/>
+<path d="M18 70C19 62 33 63 34 72C35 84 14 84 18 70M47 70C50 60 65 65 64 74C64 84 43 83 47 70"/>
+<path stroke="#6e6a76" stroke-width="1.3" d="M23 79V76M28 79V76M52 79V76M57 79V76"/>
+</svg>
+<svg width="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+<input id="query" type="search" maxlength="180" placeholder="Search files, folders or tags" autocomplete="off" aria-label="Search resources" required><button class="primary" id="searchBtn" type="submit">Search</button></form>
+<button id="ask"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a9 9 0 0 1-12.6 8.2L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path stroke-width="2.5" d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Ask for something</button>
+</section>
+<section class="content" hidden aria-live="polite"><div class="content-head"><h2 id="resultTitle"></h2><span class="counter" id="resultCount"></span><button id="clearResults" aria-label="Close results">×</button></div><div id="results"></div></section>
+</main>
+<dialog id="askDlg"><div class="dialog-head"><h2>Ask for something</h2><button class="close" id="askClose" aria-label="Close">×</button></div>
+<form id="askForm"><label>Your name (optional)<input name="who" maxlength="45"></label><label>What do you need?<textarea name="what" rows="3" required minlength="3" maxlength="130" placeholder="Describe the file or folder"></textarea></label>
+<p class="field-note" id="askHelp">Send a request to Pranav’s inbox, or copy your message and paste it in Instagram.</p>
+<button class="primary">Send request</button><button id="ig" type="button">Copy and open Instagram</button></form></dialog>
+
+</div>
+<button type="button" id="motionButton" data-motion="off" aria-label="Play animation" title="Play animation">
+<svg class="pause" aria-hidden="true" width="19" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/></svg>
+<svg class="play" aria-hidden="true" width="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.2q0-1.8 1.6-.9l12 7.8q1.4.9 0 1.8l-12 7.8Q7 21.6 7 19.8z"/></svg>
+</button>
+<div class="toast" role="status" id="toast"></div>
+<script src="./resources.js"></script>
+<script src="./motion.js"></script>
+<script src="./search.js"></script></body></html>
