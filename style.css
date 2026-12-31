@@ -159,3 +159,12 @@ dialog::backdrop{background:#0c2a2694}
   #welcome h1{margin-bottom:32px}
   .cat{width:64px}
 }
+
+#privacyOpen{position:fixed;z-index:5;bottom:max(clamp(18px,3.2vh,36px),env(safe-area-inset-bottom));left:clamp(18px,2.5vw,40px);display:flex;align-items:center;gap:6px;color:var(--ink);background:#fffdf1e8;border:1px solid #ffffffdc;backdrop-filter:blur(10px);border-radius:50px;min-height:42px;padding:8px 14px;font-size:.875rem;box-shadow:0 3px 14px #18392421}
+#privacyOpen:hover{background:var(--paper)}
+#privacyDialog p{font-size:1rem;color:var(--muted);line-height:1.5}
+#privacyDialog label,#nameChoice{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--ink);cursor:pointer}
+#privacyDialog input,#nameChoice input{width:18px;height:18px;flex-shrink:0;accent-color:var(--green);margin:0}
+#privacyDialog label{padding:14px;background:var(--accent);border-radius:14px;font-size:1rem}
+#privacyReason{font-weight:600}
+@media(max-width:450px){#privacyOpen{padding-inline:12px}}

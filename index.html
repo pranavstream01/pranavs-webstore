@@ -3,7 +3,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8bdbf6"><link rel="preload" as="image" href="./art/sun-poster.webp" fetchpriority="high"><title>Pranav's WebStore</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css"></head><body><div id="backdrop" aria-hidden="true">
+<link rel="stylesheet" href="./style.css?v=traffic1"></head><body><div id="backdrop" aria-hidden="true">
 <video id="sunFilm" poster="./art/sun-poster.webp" autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
 </div>
 <div class="site-shell">
@@ -33,9 +33,18 @@
 <section class="content" hidden aria-live="polite"><div class="content-head"><h2 id="resultTitle"></h2><span class="counter" id="resultCount"></span><button id="clearResults" aria-label="Close results">×</button></div><div id="results"></div></section>
 </main>
 <dialog id="askDlg"><div class="dialog-head"><h2>Ask for something</h2><button class="close" id="askClose" aria-label="Close">×</button></div>
-<form id="askForm"><label>Your name (optional)<input name="who" maxlength="45"></label><label>What do you need?<textarea name="what" rows="3" required minlength="3" maxlength="130" placeholder="Describe the file or folder"></textarea></label>
+<form id="askForm"><label>Your name (optional)<input name="who" maxlength="45"></label><label id="nameChoice" hidden><input type="checkbox" id="shareVisit">Also show this name with my visit in Pranav’s traffic report.</label><label>What do you need?<textarea name="what" rows="3" required minlength="3" maxlength="130" placeholder="Describe the file or folder"></textarea></label>
 <p class="field-note" id="askHelp">Send a request to Pranav’s inbox, or copy your message and paste it in Instagram.</p>
 <button class="primary">Send request</button><button id="ig" type="button">Copy and open Instagram</button></form></dialog>
+<button id="privacyOpen" type="button" aria-haspopup="dialog"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 3.8 5v6c0 5 4.4 9.4 8.2 11 3.8-1.6 8.2-6 8.2-11V5Z"/><path d="m8 12 2.5 2.5L16 9"/></svg>Privacy</button>
+<dialog id="privacyDialog" aria-labelledby="privacyTitle">
+<div class="dialog-head"><h2 id="privacyTitle">Visit privacy</h2><button class="close" id="privacyClose" type="button" aria-label="Close privacy settings">×</button></div>
+<p>Pranav can see when this tab visits the site, your device type, browser, operating system, country if available, referral source and counts of searches, link clicks and requests.</p>
+<p>Visits use a random code that expires after 30 minutes of inactivity. The report keeps up to 30 days of visits. It excludes IP addresses, search terms and account details. Signed-in visits have a label. Your name appears only if you choose to share it with a request.</p>
+<label><input id="visitChoice" type="checkbox">Include my visits in the traffic report</label>
+<p id="privacyReason" hidden>Your browser’s privacy preference has turned off visit reporting.</p>
+<p>Turning this off excludes future visits on this site in this browser. Requests you send still go to Pranav’s inbox.</p>
+</dialog>
 
 </div>
 <button type="button" id="motionButton" data-motion="off" aria-label="Play animation" title="Play animation">
@@ -45,4 +54,5 @@
 <div class="toast" role="status" id="toast"></div>
 <script src="./resources.js"></script>
 <script src="./motion.js"></script>
-<script src="./search.js"></script></body></html>
+<script src="./visits.js"></script>
+<script src="./search.js?v=traffic1"></script></body></html>
